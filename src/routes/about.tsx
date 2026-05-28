@@ -3,6 +3,8 @@ import { useEffect } from "react";
 import shortsGrey from "@/assets/shorts-grey.svg";
 import shortsCamo from "@/assets/shorts-camo.svg";
 import fabric from "@/assets/fabric.svg";
+import lifestyleGrey from "@/assets/lifestyle-grey.jpg";
+import lifestyleCamo from "@/assets/lifestyle-camo.jpg";
 
 export const Route = createFileRoute("/about")({
   component: AboutPage,
@@ -47,6 +49,16 @@ function AboutPage() {
         <p className="mt-6 text-base md:text-lg text-foreground/80 leading-[1.8]">
           The first wash settles the colour. The next hundred belong to you.
         </p>
+      </div>
+
+      {/* Lifestyle photos section */}
+      <div className="mt-16 md:mt-24 grid md:grid-cols-2 gap-6 md:gap-8">
+        <div className="aspect-[3/4] overflow-hidden bg-muted">
+          <img src={lifestyleGrey} alt="Heather Grey — worn" className="w-full h-full object-cover object-top" loading="lazy" />
+        </div>
+        <div className="aspect-[3/4] overflow-hidden bg-muted">
+          <img src={lifestyleCamo} alt="Field Camo — worn" className="w-full h-full object-cover object-top" loading="lazy" />
+        </div>
       </div>
 
       <div className="mt-20 md:mt-28 grid md:grid-cols-12 gap-6 md:gap-10 items-end">
