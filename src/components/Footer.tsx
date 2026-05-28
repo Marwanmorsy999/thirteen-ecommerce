@@ -1,0 +1,51 @@
+import { Link } from "@tanstack/react-router";
+
+export function Footer() {
+  return (
+    <footer className="mt-32 border-t border-border bg-background">
+      <div className="px-5 md:px-10 py-16 md:py-20">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-10">
+          <div className="col-span-2 md:col-span-5">
+            <p className="display text-[clamp(3rem,9vw,7rem)] leading-[0.85]">13</p>
+            <p className="mt-4 text-sm text-muted-foreground max-w-xs">
+              Heavyweight essentials, washed and built to outlast the season.
+            </p>
+          </div>
+
+          {[
+            {
+              title: "Shop",
+              links: ["New Arrivals", "Tops", "Bottoms", "Outerwear", "Archive"],
+            },
+            {
+              title: "Help",
+              links: ["Shipping", "Returns", "Size Guide", "Care", "Contact"],
+            },
+            {
+              title: "House",
+              links: ["About", "Journal", "Stockists", "Press"],
+            },
+          ].map((col) => (
+            <div key={col.title} className="md:col-span-2 space-y-3">
+              <p className="eyebrow text-muted-foreground">{col.title}</p>
+              <ul className="space-y-2 text-sm">
+                {col.links.map((l) => (
+                  <li key={l}>
+                    <Link to="/shop" className="hover:opacity-60 transition-opacity">
+                      {l}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-16 pt-6 border-t border-border flex flex-col md:flex-row gap-3 justify-between text-xs text-muted-foreground">
+          <p>© {new Date().getFullYear()} 13 Studios — All rights reserved.</p>
+          <p>Privacy · Terms · Cookies</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
