@@ -1,8 +1,5 @@
 const messages = [
-  "Complimentary shipping on orders over $250",
-  "Season 03 — Now available",
-  "Returns extended through the holidays",
-  "Members receive early access to new drops",
+  "SEASON 3 NOW LIVE — EXTENDED COMPLIMENTARY SHIPPING",
 ];
 
 export function AnnouncementBar() {
