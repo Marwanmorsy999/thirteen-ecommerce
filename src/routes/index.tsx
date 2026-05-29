@@ -22,7 +22,7 @@ function Index() {
       <section className="relative h-[88vh] md:h-[92vh] w-full overflow-hidden bg-muted">
         <img
           src={hero}
-          alt="13 — Season 03 campaign"
+          alt="13 — Drop 01 campaign"
           className="absolute inset-0 w-full h-full object-cover reveal-slow"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background/0 via-background/0 to-background/40" />
@@ -31,10 +31,11 @@ function Index() {
             <div>
               <p className="eyebrow text-background mix-blend-difference">Drop 01 · The Quiet Edit</p>
               <h1 className="display text-background mix-blend-difference mt-3 text-[clamp(2.6rem,9vw,7rem)]">
-                Heavyweight,
-                <br />
                 Worn-In.
               </h1>
+              <p className="text-background mix-blend-difference mt-3 text-sm md:text-base max-w-sm leading-relaxed opacity-80">
+                A naturally worn character that develops more with time and movement.
+              </p>
             </div>
             <div className="flex gap-3">
               <Link
@@ -65,9 +66,8 @@ function Index() {
           it, and live in it until the cotton tells us where to soften and where to hold.
         </p>
         <p className="mt-8 text-base md:text-lg text-foreground/80 leading-[1.75]">
-          Every pair is built from 460 GSM heavyweight loopback — woven in Portugal, cut long,
-          finished with a raw hem and a weighted drawcord. The first wash settles the colour. The
-          next hundred belong to you.
+          Heavyweight by design. Long cut proportions, raw-edge finishing, and subtle detailing
+          that only gets better over time.
         </p>
       </section>
 
@@ -101,14 +101,8 @@ function Index() {
       <section className="px-5 md:px-10 pt-28 md:pt-40 max-w-3xl">
         <p className="eyebrow text-muted-foreground">On weight</p>
         <p className="mt-6 text-base md:text-lg text-foreground/80 leading-[1.75]">
-          Most shorts are made to disappear. Ours are made to be felt. 460 grams per square metre
-          of compact loopback cotton — twice the weight of a standard sweat short. It hangs. It
-          drapes. It remembers the body that wears it.
-        </p>
-        <p className="mt-8 text-base md:text-lg text-foreground/80 leading-[1.75]">
-          We finish every pair with a slow garment wash, a raw-edge hem, and a single bar-tack at
-          each pocket. Small details. Quiet ones. The kind you only notice after the hundredth
-          wear.
+          Most shorts are made light. These are made with presence. Structured enough to hold
+          shape, relaxed enough to move naturally. Designed to feel better the more they're worn.
         </p>
       </section>
 
@@ -117,7 +111,7 @@ function Index() {
         <div className="aspect-[4/5] md:aspect-auto md:min-h-[640px] overflow-hidden">
           <img
             src={fabric}
-            alt="Heavyweight washed fabric detail"
+            alt="Construction detail"
             loading="lazy"
             className="w-full h-full object-cover"
           />
@@ -125,18 +119,16 @@ function Index() {
         <div className="aspect-[4/5] md:aspect-auto bg-secondary flex items-center px-8 md:px-16 py-16">
           <div className="max-w-md">
             <p className="eyebrow text-muted-foreground">Construction</p>
-            <h3 className="display text-3xl md:text-5xl mt-4">460 GSM. Brushed. Garment-dyed.</h3>
+            <h3 className="display text-3xl md:text-5xl mt-4">Built with intention from fit to finish.</h3>
             <p className="mt-6 text-sm text-foreground/80 leading-relaxed">
-              Every piece is woven from heavyweight compact cotton, washed in small batches to
-              soften the hand and settle the colour. Twin-needle stitching, ribbed cuffs, weighted
-              drawcords. The kind of garment you reach for first.
+              Subtle detailing, substantial feel, and made for constant wear.
             </p>
             <dl className="mt-10 grid grid-cols-2 gap-y-5 text-sm">
               {[
-                ["Weight", "460 GSM"],
-                ["Wash", "Stone & enzyme"],
-                ["Cut", "Below the knee"],
-                ["Run", "Limited"],
+                ["Weight", "Heavyweight feel"],
+                ["Finish", "Soft washed texture"],
+                ["Cut", "Relaxed long fit"],
+                ["Release", "Limited run"],
               ].map(([k, v]) => (
                 <div key={k}>
                   <dt className="eyebrow text-muted-foreground">{k}</dt>
