@@ -7,7 +7,6 @@ export function Cursor() {
   useEffect(() => {
     let mouseX = 0, mouseY = 0;
     let ringX = 0, ringY = 0;
-    let isHovering = false;
 
     const onMove = (e: MouseEvent) => {
       mouseX = e.clientX;
@@ -15,6 +14,10 @@ export function Cursor() {
       if (dot.current) {
         dot.current.style.left = `${mouseX}px`;
         dot.current.style.top = `${mouseY}px`;
+        dot.current.style.opacity = "1";
+      }
+      if (ring.current) {
+        ring.current.style.opacity = "1";
       }
     };
 
@@ -29,18 +32,18 @@ export function Cursor() {
     };
 
     const onEnter = () => {
-      isHovering = true;
       if (ring.current) {
-        ring.current.style.width = "48px";
-        ring.current.style.height = "48px";
+        ring.current.style.width = "60px";
+        ring.current.style.height = "60px";
+        ring.current.style.borderWidth = "2px";
       }
     };
 
     const onLeave = () => {
-      isHovering = false;
       if (ring.current) {
-        ring.current.style.width = "32px";
-        ring.current.style.height = "32px";
+        ring.current.style.width = "40px";
+        ring.current.style.height = "40px";
+        ring.current.style.borderWidth = "1.5px";
       }
     };
 
@@ -55,7 +58,6 @@ export function Cursor() {
     };
 
     addListeners();
-
     const observer = new MutationObserver(addListeners);
     observer.observe(document.body, { childList: true, subtree: true });
 
@@ -71,29 +73,30 @@ export function Cursor() {
         ref={dot}
         style={{
           position: "fixed",
-          width: "6px",
-          height: "6px",
-          backgroundColor: "black",
+          width: "10px",
+          height: "10px",
+          backgroundColor: "#111",
           borderRadius: "50%",
           pointerEvents: "none",
           zIndex: 9999,
           transform: "translate(-50%, -50%)",
-          mixBlendMode: "difference",
+          opacity: 0,
+          transition: "opacity 0.2s",
         }}
       />
       <div
         ref={ring}
         style={{
           position: "fixed",
-          width: "32px",
-          height: "32px",
-          border: "1px solid black",
+          width: "40px",
+          height: "40px",
+          border: "1.5px solid #111",
           borderRadius: "50%",
           pointerEvents: "none",
           zIndex: 9998,
           transform: "translate(-50%, -50%)",
-          mixBlendMode: "difference",
-          transition: "width 0.2s, height 0.2s",
+          opacity: 0,
+          transition: "width 0.2s, height 0.2s, opacity 0.2s, border-width 0.2s",
         }}
       />
     </>
