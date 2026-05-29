@@ -23,8 +23,7 @@ function Index() {
         <img
           src={hero}
           alt="13 — Drop 01 campaign"
-          className="absolute inset-0 w-full h-full object-cover reveal-slow"
-        />
+          className="absolute inset-0 w-full h-full object-cover object-top reveal-slow"        />
         <div className="absolute inset-0 bg-gradient-to-b from-background/0 via-background/0 to-background/40" />
         <div className="absolute inset-x-0 bottom-0 px-5 md:px-10 pb-10 md:pb-14 reveal">
           <div className="flex items-end justify-between gap-6 flex-wrap">
@@ -113,8 +112,7 @@ function Index() {
             src={fabric}
             alt="Construction detail"
             loading="lazy"
-            className="w-full h-full object-cover"
-          />
+            className="w-full h-full object-cover object-top"          />
         </div>
         <div className="aspect-[4/5] md:aspect-auto bg-secondary flex items-center px-8 md:px-16 py-16">
           <div className="max-w-md">
