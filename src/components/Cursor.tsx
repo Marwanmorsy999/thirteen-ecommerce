@@ -7,41 +7,95 @@ export function Cursor() {
   useEffect(() => {
     let mouseX = 0, mouseY = 0;
     let ringX = 0, ringY = 0;
+    let isHovering = false;
 
     const onMove = (e: MouseEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
-      dot.current!.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+      if (dot.current) {
+        dot.current.style.left = `${mouseX}px`;
+        dot.current.style.top = `${mouseY}px`;
+      }
     };
 
     const animate = () => {
       ringX += (mouseX - ringX) * 0.12;
       ringY += (mouseY - ringY) * 0.12;
-      ring.current!.style.transform = `translate(${ringX}px, ${ringY}px)`;
+      if (ring.current) {
+        ring.current.style.left = `${ringX}px`;
+        ring.current.style.top = `${ringY}px`;
+      }
       requestAnimationFrame(animate);
     };
 
     const onEnter = () => {
-      ring.current!.style.transform += " scale(2)";
-      ring.current!.classList.add("scale-150");
+      isHovering = true;
+      if (ring.current) {
+        ring.current.style.width = "48px";
+        ring.current.style.height = "48px";
+      }
+    };
+
+    const onLeave = () => {
+      isHovering = false;
+      if (ring.current) {
+        ring.current.style.width = "32px";
+        ring.current.style.height = "32px";
+      }
     };
 
     window.addEventListener("mousemove", onMove);
     animate();
 
-    const links = document.querySelectorAll("a, button");
-    links.forEach((el) => {
-      el.addEventListener("mouseenter", () => ring.current?.classList.add("ring-hover"));
-      el.addEventListener("mouseleave", () => ring.current?.classList.remove("ring-hover"));
-    });
+    const addListeners = () => {
+      document.querySelectorAll("a, button").forEach((el) => {
+        el.addEventListener("mouseenter", onEnter);
+        el.addEventListener("mouseleave", onLeave);
+      });
+    };
 
-    return () => window.removeEventListener("mousemove", onMove);
+    addListeners();
+
+    const observer = new MutationObserver(addListeners);
+    observer.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      observer.disconnect();
+    };
   }, []);
 
   return (
     <>
-      <div ref={dot} className="fixed top-0 left-0 w-1.5 h-1.5 bg-foreground rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 mix-blend-difference" />
-      <div ref={ring} className="fixed top-0 left-0 w-8 h-8 border border-foreground rounded-full pointer-events-none z-[9998] -translate-x-1/2 -translate-y-1/2 mix-blend-difference transition-[width,height] duration-200 ring-hover:w-12 ring-hover:h-12" />
+      <div
+        ref={dot}
+        style={{
+          position: "fixed",
+          width: "6px",
+          height: "6px",
+          backgroundColor: "black",
+          borderRadius: "50%",
+          pointerEvents: "none",
+          zIndex: 9999,
+          transform: "translate(-50%, -50%)",
+          mixBlendMode: "difference",
+        }}
+      />
+      <div
+        ref={ring}
+        style={{
+          position: "fixed",
+          width: "32px",
+          height: "32px",
+          border: "1px solid black",
+          borderRadius: "50%",
+          pointerEvents: "none",
+          zIndex: 9998,
+          transform: "translate(-50%, -50%)",
+          mixBlendMode: "difference",
+          transition: "width 0.2s, height 0.2s",
+        }}
+      />
     </>
   );
 }
