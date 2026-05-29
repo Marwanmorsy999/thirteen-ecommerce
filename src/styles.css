@@ -150,3 +150,9 @@
     transform: translateX(-50%);
   }
 }
+
+@media (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}
