@@ -2,8 +2,8 @@ import { Link } from "@tanstack/react-router";
 import type { Product } from "@/lib/products";
 
 export function ProductCard({ product }: { product: Product }) {
-  const lowStock = product.sizes.some((s) => s.stock > 0 && s.stock <= 3);
-  const soldOut = product.sizes.every((s) => s.stock === 0);
+  const soldOut = product.stock === 0;
+  const lowStock = product.stock > 0 && product.stock <= 3;
   return (
     <Link
       to="/product/$slug"

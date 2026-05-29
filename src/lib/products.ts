@@ -10,7 +10,7 @@ export type Product = {
   images: string[];
   fabric: string;
   description: string;
-  sizes: { label: string; stock: number }[];
+  stock: number;
   featured?: boolean;
 };
 
@@ -21,17 +21,11 @@ export const products: Product[] = [
     category: "Bottoms",
     price: 650,
     color: "Heather Grey",
-   images: [shortsGrey],
+    images: [shortsGrey],
     fabric: "460 GSM heavyweight loopback cotton",
     description:
-      "A long, relaxed sweat short cut just below the knee with a raw-edge hem. Drawcord waist, deep side pockets, garment-washed for a soft, lived-in hand.",
-    sizes: [
-      { label: "XS", stock: 6 },
-      { label: "S", stock: 9 },
-      { label: "M", stock: 3 },
-      { label: "L", stock: 11 },
-      { label: "XL", stock: 5 },
-    ],
+      "A long, relaxed sweat short cut just below the knee with a raw-edge hem. Drawcord waist, deep side pockets, garment-washed for a soft, lived-in hand. One size fits all.",
+    stock: 20,
     featured: true,
   },
   {
@@ -40,16 +34,11 @@ export const products: Product[] = [
     category: "Bottoms",
     price: 650,
     color: "Field Camo",
-    images: [shortsCamo],    fabric: "460 GSM heavyweight loopback cotton",
+    images: [shortsCamo],
+    fabric: "460 GSM heavyweight loopback cotton",
     description:
-      "The Heavyweight Jort in a low-saturation field camo print. Long, relaxed leg, raw-edge hem, drawcord waist. Made to broken-in from day one.",
-    sizes: [
-      { label: "XS", stock: 4 },
-      { label: "S", stock: 2 },
-      { label: "M", stock: 8 },
-      { label: "L", stock: 0 },
-      { label: "XL", stock: 7 },
-    ],
+      "The Heavyweight Jort in a low-saturation field camo print. Long, relaxed leg, raw-edge hem, drawcord waist. Made to be broken-in from day one. One size fits all.",
+    stock: 20,
     featured: true,
   },
 ];
