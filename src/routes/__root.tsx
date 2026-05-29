@@ -5,6 +5,7 @@ import { CartDrawer } from "@/components/CartDrawer";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
+import { Cursor } from "@/components/Cursor";
 
 function NotFoundComponent() {
   return (
@@ -31,7 +32,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
-
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
@@ -51,7 +51,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           >
             Try again
           </button>
-          <a
+          
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
@@ -72,25 +72,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 function RootComponent() {
   return (
     <CartProvider>
-import { Cursor } from "@/components/Cursor";
-
-// inside RootComponent, add <Cursor /> right after <CartProvider>:
-function RootComponent() {
-  return (
-    <CartProvider>
       <Cursor />
-      <div className="flex flex-col min-h-screen">
-        <AnnouncementBar />
-        <Navbar />
-        <main className="flex-1">
-          <Outlet />
-        </main>
-        <Footer />
-      </div>
-      <CartDrawer />
-    </CartProvider>
-  );
-}
       <div className="flex flex-col min-h-screen">
         <AnnouncementBar />
         <Navbar />
