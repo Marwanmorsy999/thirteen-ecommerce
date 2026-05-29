@@ -76,9 +76,9 @@ function AboutPage() {
 
       <div className="mt-24 grid md:grid-cols-3 gap-10 max-w-4xl">
         {[
-          ["01", "Heavyweight", "460 GSM compact loopback cotton with substantial drape and hand feel."],
-          ["02", "Washed", "Garment-dyed and stone-washed in small batches for a lived-in finish."],
-          ["03", "Built to last", "Twin-needle stitching, bar-tacked pockets, weighted drawcord."],
+          ["01", "Heavyweight", "Designed with a substantial feel and natural drape that holds its shape over time."],
+          ["02", "Washed", "Finished in small batches for a soft, worn-in character from the first wear."],
+          ["03", "Built to last", "Reinforced construction and considered detailing made for everyday rotation."],
         ].map(([n, t, d]) => (
           <div key={n}>
             <p className="eyebrow text-muted-foreground">{n}</p>
