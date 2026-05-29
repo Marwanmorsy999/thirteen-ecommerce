@@ -92,8 +92,8 @@ export default async function handler(req, res) {
       },
       body: JSON.stringify({
         from: "13 Essentials <onboarding@resend.dev>",
-        reply_to: "m.2396@nu.edu.eg",
-        to: ["m.2396@nu.edu.eg"],
+        reply_to: "thirteenstudios477@gmail.com",
+        to: ["thirteenstudios477@gmail.com"],
         subject: `New Order — ${full_name}`,
         html: ownerHtml,
       }),
@@ -109,7 +109,7 @@ export default async function handler(req, res) {
         },
         body: JSON.stringify({
           from: "13 Essentials <onboarding@resend.dev>",
-          reply_to: "m.2396@nu.edu.eg",
+          reply_to: "thirteenstudios477@gmail.com",
           to: [email],
           subject: "Your order is confirmed — 13",
           html: customerHtml,
