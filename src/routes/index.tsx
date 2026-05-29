@@ -1,3 +1,4 @@
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect } from "react";
 import hero from "@/assets/hero-new.jpg";
@@ -9,7 +10,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function Index() {
+function Index() {useScrollReveal();
   useEffect(() => {
     document.title = "13 — Heavyweight Essentials";
   }, []);
@@ -49,7 +50,7 @@ function Index() {
       </section>
 
       {/* MANIFESTO */}
-      <section className="px-5 md:px-10 pt-24 md:pt-36 max-w-5xl">
+      <section className="scroll-reveal px-5 md:px-10 pt-24 md:pt-36 max-w-5xl">
         <p className="eyebrow text-muted-foreground">A note from the studio</p>
         <h2 className="display text-[clamp(2rem,5.5vw,4.5rem)] mt-6 leading-[1.02]">
           We make one short. <br />
@@ -58,7 +59,7 @@ function Index() {
         </h2>
       </section>
 
-      <section className="px-5 md:px-10 pt-16 md:pt-24 max-w-3xl">
+      <section className="scroll-reveal px-5 md:px-10 pt-16 md:pt-24 max-w-3xl">
         <p className="text-base md:text-lg text-foreground/80 leading-[1.75]">
           Thirteen is a small studio working in a single discipline: the long, heavy, worn-in
           short. We do not chase seasons. We do not chase silhouettes. We cut one pattern, refine
@@ -70,7 +71,7 @@ function Index() {
         </p>
       </section>
 
-      <section className="px-5 md:px-10 pt-20 md:pt-28 max-w-5xl">
+      <section className="scroll-reveal px-5 md:px-10 pt-20 md:pt-28 max-w-5xl">
         <h2 className="display text-[clamp(2rem,6vw,5rem)] leading-[1.02]">
           A short you can{" "}
           <em className="not-italic underline underline-offset-[10px] decoration-1">trust</em> to sit,
@@ -79,7 +80,7 @@ function Index() {
       </section>
 
       {/* FEATURED DROP */}
-      <section className="px-5 md:px-10 pt-20 md:pt-28">
+      <section className="scroll-reveal px-5 md:px-10 pt-20 md:pt-28">
         <div className="flex items-end justify-between mb-10">
           <div>
             <p className="eyebrow text-muted-foreground">Featured Drop</p>
@@ -97,7 +98,7 @@ function Index() {
       </section>
 
       {/* PHILOSOPHY */}
-      <section className="px-5 md:px-10 pt-28 md:pt-40 max-w-3xl">
+      <section className="scroll-reveal px-5 md:px-10 pt-28 md:pt-40 max-w-3xl">
         <p className="eyebrow text-muted-foreground">On weight</p>
         <p className="mt-6 text-base md:text-lg text-foreground/80 leading-[1.75]">
           Most shorts are made light. These are made with presence. Structured enough to hold
@@ -106,7 +107,7 @@ function Index() {
       </section>
 
       {/* FABRIC / DETAIL */}
-      <section className="mt-28 md:mt-40 grid md:grid-cols-2 gap-0">
+      <section className="scroll-reveal mt-28 md:mt-40 grid md:grid-cols-2 gap-0">
         <div className="aspect-[4/5] md:aspect-auto md:min-h-[640px] overflow-hidden">
           <img
             src={fabric}
@@ -139,7 +140,7 @@ function Index() {
       </section>
 
       {/* CLOSING WORD */}
-      <section className="px-5 md:px-10 pt-28 md:pt-40 max-w-4xl">
+      <section className="scroll-reveal px-5 md:px-10 pt-28 md:pt-40 max-w-4xl">
         <p className="eyebrow text-muted-foreground">Closing</p>
         <p className="mt-6 text-xl md:text-3xl leading-[1.4] text-foreground/90 font-light">
           One garment. Two colours. Made in small numbers, restocked rarely, photographed honestly.
@@ -148,7 +149,7 @@ function Index() {
       </section>
 
       {/* NEWSLETTER */}
-      <section className="mt-28 md:mt-40 px-5 md:px-10 pb-32">
+      <section className="scroll-reveal mt-28 md:mt-40 px-5 md:px-10 pb-32">
         <div className="max-w-2xl">
           <p className="eyebrow text-muted-foreground">Newsletter</p>
           <h3 className="display text-3xl md:text-5xl mt-4">Receive early access to new drops.</h3>
