@@ -1,9 +1,10 @@
 const messages = [
-  "SEASON 3 NOW LIVE — EXTENDED COMPLIMENTARY SHIPPING",
+  "DROP 01 — ONE SIZE YOURS",
+  "LIMITED RUN NO RESTOCK",
 ];
 
 export function AnnouncementBar() {
-  const loop = [...messages, ...messages];
+  const loop = [...messages, ...messages, ...messages, ...messages];
   return (
     <div className="border-b border-border bg-foreground text-background overflow-hidden">
       <div className="flex whitespace-nowrap marquee-track">
