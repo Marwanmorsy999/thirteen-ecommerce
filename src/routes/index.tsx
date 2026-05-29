@@ -29,7 +29,7 @@ function Index() {
         <div className="absolute inset-x-0 bottom-0 px-5 md:px-10 pb-10 md:pb-14 reveal">
           <div className="flex items-end justify-between gap-6 flex-wrap">
             <div>
-              <p className="eyebrow text-background mix-blend-difference">Drop 01 · The Quiet Edit</p>
+              <p className="eyebrow text-background mix-blend-difference">Masterbasics Drop · The Quiet Edit</p>
               <h1 className="display text-background mix-blend-difference mt-3 text-[clamp(2.6rem,9vw,7rem)]">
                 Worn-In.
               </h1>
