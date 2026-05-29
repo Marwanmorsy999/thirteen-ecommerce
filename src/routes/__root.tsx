@@ -6,6 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Cursor } from "@/components/Cursor";
+import { Outlet, Link, createRootRouteWithContext, useRouter, useLocation } from "@tanstack/react-router";
 
 function NotFoundComponent() {
   return (
@@ -70,13 +71,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootComponent() {
+  const location = useLocation();
   return (
     <CartProvider>
       <div className="flex flex-col min-h-screen">
         <Cursor />
         <AnnouncementBar />
         <Navbar />
-        <main className="flex-1">
+        <main key={location.pathname} className="flex-1 page-transition">
           <Outlet />
         </main>
         <Footer />
