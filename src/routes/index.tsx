@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect } from "react";
-import hero from "@/assets/shorts-grey.jpg";
-import fabric from "@/assets/shorts-camo.jpg";
+import hero from "@/assets/hero-new.jpg";
+import fabric from "@/assets/fabric-new.jpg";
 import { products } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 
