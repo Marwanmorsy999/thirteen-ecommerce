@@ -72,8 +72,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 function RootComponent() {
   return (
     <CartProvider>
-      <Cursor />
       <div className="flex flex-col min-h-screen">
+        <Cursor />
         <AnnouncementBar />
         <Navbar />
         <main className="flex-1">
