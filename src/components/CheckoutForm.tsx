@@ -15,6 +15,7 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
   const [form, setForm] = useState({
     full_name: "",
     phone: "",
+    email: "",
     address: "",
     city: "",
   });
@@ -42,6 +43,7 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
       price: item.product.price,
     }));
 
+    // Save to Supabase
     const { error: dbError } = await supabase.from("orders").insert({
       full_name: form.full_name,
       phone: form.phone,
@@ -58,6 +60,21 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
       return;
     }
 
+    // Send confirmation emails (fire and forget)
+    fetch("/api/send-confirmation", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        full_name: form.full_name,
+        phone: form.phone,
+        email: form.email || null,
+        address: form.address,
+        city: form.city,
+        items: orderItems,
+        total: subtotal,
+      }),
+    }).catch(() => {/* silently ignore email errors */});
+
     // Send WhatsApp message
     const lines = items
       .map((i) => `— ${i.product.name}, ${i.product.color}, Size ${i.size} × ${i.qty}`)
@@ -73,11 +90,9 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
-      {/* Backdrop */}
       <div className="absolute inset-0 bg-foreground/40 backdrop-blur-sm" onClick={onClose} />
 
-      {/* Modal */}
-      <div className="relative bg-background w-full max-w-md border border-border p-8 z-10">
+      <div className="relative bg-background w-full max-w-md border border-border p-8 z-10 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-8">
           <p className="eyebrow">Complete your order</p>
           <button onClick={onClose} className="p-1 hover:opacity-60 transition-opacity">
@@ -109,6 +124,20 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
           </div>
 
           <div>
+            <label className="eyebrow text-[10px] text-muted-foreground block mb-1.5">
+              Email <span className="text-muted-foreground/50">(optional — for order confirmation)</span>
+            </label>
+            <input
+              name="email"
+              type="email"
+              value={form.email}
+              onChange={handleChange}
+              placeholder="ahmed@gmail.com"
+              className="w-full border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-foreground transition-colors placeholder:text-muted-foreground/50"
+            />
+          </div>
+
+          <div>
             <label className="eyebrow text-[10px] text-muted-foreground block mb-1.5">Address</label>
             <input
               name="address"
@@ -135,7 +164,6 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
           <p className="mt-4 text-xs text-red-500">{error}</p>
         )}
 
-        {/* Order summary */}
         <div className="mt-6 pt-6 border-t border-border">
           <div className="flex justify-between text-sm mb-4">
             <span className="text-muted-foreground">Total</span>
