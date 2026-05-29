@@ -42,12 +42,11 @@ function AboutPage() {
       <div className="mt-20 md:mt-28 max-w-2xl">
         <p className="eyebrow text-muted-foreground">On weight</p>
         <p className="mt-5 text-base md:text-lg text-foreground/80 leading-[1.8]">
-          Most shorts are made to disappear. Ours are made to be felt. 460 grams per square metre
-          of compact loopback cotton — roughly twice the weight of a standard sweat short. It
-          hangs. It drapes. It remembers the body that wears it.
+          Most shorts are made to disappear. Ours are made to stay. Heavyweight by design, with a
+          structured feel and relaxed drape that settles naturally on the body.
         </p>
         <p className="mt-6 text-base md:text-lg text-foreground/80 leading-[1.8]">
-          The first wash settles the colour. The next hundred belong to you.
+          The first wear sets the tone. The next hundred become yours.
         </p>
       </div>
 
