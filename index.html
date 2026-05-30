@@ -16,33 +16,45 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <style>
-      #cursor-dot { position: fixed; width: 10px; height: 10px; background: #111; border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); opacity: 0; }
-      #cursor-ring { position: fixed; width: 40px; height: 40px; border: 1.5px solid #111; border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); transition: width 0.2s, height 0.2s, opacity 0.2s; opacity: 0; }
-      @media (pointer: fine) { * { cursor: none !important; } }
+      /* Cursor — desktop only */
+      #cursor-dot, #cursor-ring { display: none; }
+      @media (pointer: fine) {
+        #cursor-dot { display: block; position: fixed; width: 10px; height: 10px; background: #111; border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); opacity: 0; }
+        #cursor-ring { display: block; position: fixed; width: 40px; height: 40px; border: 1.5px solid #111; border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); transition: width 0.2s, height 0.2s, opacity 0.2s; opacity: 0; }
+        * { cursor: none !important; }
+      }
+
+      /* Loader */
       #loader { position: fixed; inset: 0; background: #ffffff; display: flex; align-items: center; justify-content: center; z-index: 99999; transition: opacity 0.5s ease, visibility 0.5s ease; }
       #loader.hidden { opacity: 0; visibility: hidden; }
 
+      /* Audio player — desktop only, bottom-right, above back-to-top */
       #audio-player {
-        position: fixed;
-        bottom: 24px;
-        left: 24px;
-        z-index: 1000;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        background: #ffffff;
-        border: 1px solid #e0e0e0;
-        padding: 10px 14px;
-        font-family: 'Inter Tight', sans-serif;
-        font-size: 10px;
-        font-weight: 600;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: #111;
-        opacity: 0;
-        transition: opacity 0.4s ease;
+        display: none;
       }
-      #audio-player.visible { opacity: 1; }
+      @media (pointer: fine) {
+        #audio-player {
+          display: flex;
+          position: fixed;
+          bottom: 80px;
+          right: 24px;
+          z-index: 1000;
+          align-items: center;
+          gap: 10px;
+          background: #ffffff;
+          border: 1px solid #e0e0e0;
+          padding: 10px 14px;
+          font-family: 'Inter Tight', sans-serif;
+          font-size: 10px;
+          font-weight: 600;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #111;
+          opacity: 0;
+          transition: opacity 0.4s ease;
+        }
+        #audio-player.visible { opacity: 1; }
+      }
       #audio-play-btn {
         background: none;
         border: none;
@@ -54,10 +66,7 @@
         flex-shrink: 0;
       }
       #audio-play-btn:hover { opacity: 0.5; }
-      #audio-track-name {
-        white-space: nowrap;
-        color: #888;
-      }
+      #audio-track-name { white-space: nowrap; color: #888; }
       #audio-volume {
         -webkit-appearance: none;
         appearance: none;
@@ -133,7 +142,6 @@
 
       music.volume = 0.25;
 
-      // Show player after loader hides
       function showPlayer() {
         player.classList.add('visible');
       }
@@ -164,20 +172,22 @@
         music.volume = parseFloat(this.value);
       });
 
-      // Cursor
-      const dot = document.getElementById('cursor-dot');
-      const ring = document.getElementById('cursor-ring');
-      let rx = 0, ry = 0, mx = 0, my = 0;
-      window.addEventListener('mousemove', function(e) {
-        mx = e.clientX; my = e.clientY;
-        dot.style.left = mx + 'px'; dot.style.top = my + 'px';
-        dot.style.opacity = 1; ring.style.opacity = 1;
-      });
-      (function animate() {
-        rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
-        ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-        requestAnimationFrame(animate);
-      })();
+      // Cursor — only runs on pointer:fine devices
+      if (window.matchMedia('(pointer: fine)').matches) {
+        const dot = document.getElementById('cursor-dot');
+        const ring = document.getElementById('cursor-ring');
+        let rx = 0, ry = 0, mx = 0, my = 0;
+        window.addEventListener('mousemove', function(e) {
+          mx = e.clientX; my = e.clientY;
+          dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+          dot.style.opacity = 1; ring.style.opacity = 1;
+        });
+        (function animate() {
+          rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+          ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+          requestAnimationFrame(animate);
+        })();
+      }
 
       // Loader
       window.addEventListener('load', function() {
