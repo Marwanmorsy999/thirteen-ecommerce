@@ -1,14 +1,74 @@
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 import hero from "@/assets/hero-new.jpg";
 import fabric from "@/assets/fabric-new.jpg";
 import { products } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
+import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/")({
   component: Index,
 });
+  
+function NewsletterForm() {
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+    setStatus("loading");
+
+    const { error } = await supabase.from("emails").insert({ email });
+
+    if (error) {
+      if (error.code === "23505") {
+        setStatus("success"); // already subscribed, treat as success
+      } else {
+        setStatus("error");
+      }
+    } else {
+      setStatus("success");
+    }
+  };
+
+  return (
+    <>
+      <form
+        onSubmit={handleSubmit}
+        className="mt-8 flex items-center border-b border-foreground/40 pb-3 max-w-md"
+      >
+        <input
+          type="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Email address"
+          className="flex-1 bg-transparent outline-none text-sm placeholder:text-muted-foreground"
+          aria-label="Email address for newsletter"
+          disabled={status === "success" || status === "loading"}
+        />
+        <button
+          type="submit"
+          disabled={status === "loading" || status === "success"}
+          className="eyebrow hover:opacity-60 disabled:opacity-40"
+        >
+          {status === "loading" ? "..." : status === "success" ? "Done ✓" : "Subscribe →"}
+        </button>
+      </form>
+      {status === "error" && (
+        <p className="mt-3 text-xs text-red-500">Something went wrong. Try again.</p>
+      )}
+      {status !== "error" && (
+        <p className="mt-3 text-xs text-muted-foreground">
+          {status === "success" ? "You're on the list." : "One email per drop. Unsubscribe at any time."}
+        </p>
+      )}
+    </>
+  );
+}
+
 
 function Index() {useScrollReveal();
   useEffect(() => {
@@ -148,29 +208,12 @@ function Index() {useScrollReveal();
         </p>
       </section>
 
-      {/* NEWSLETTER */}
+     {/* NEWSLETTER */}
       <section className="scroll-reveal mt-28 md:mt-40 px-5 md:px-10 pb-32">
         <div className="max-w-2xl">
           <p className="eyebrow text-muted-foreground">Newsletter</p>
           <h3 className="display text-3xl md:text-5xl mt-4">Receive early access to new drops.</h3>
-          <form
-            onSubmit={(e) => e.preventDefault()}
-            className="mt-8 flex items-center border-b border-foreground/40 pb-3 max-w-md"
-          >
-            <input
-              type="email"
-              required
-              placeholder="Email address"
-              className="flex-1 bg-transparent outline-none text-sm placeholder:text-muted-foreground"
-              aria-label="Email address for newsletter"
-            />
-            <button type="submit" className="eyebrow hover:opacity-60">
-              Subscribe →
-            </button>
-          </form>
-          <p className="mt-3 text-xs text-muted-foreground">
-            One email per drop. Unsubscribe at any time.
-          </p>
+          <NewsletterForm />
         </div>
       </section>
     </div>
