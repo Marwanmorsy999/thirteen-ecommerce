@@ -19,6 +19,7 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
     address: "",
     city: "",
   });
+  const [paymentMethod, setPaymentMethod] = useState<"cod" | "online">("cod");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -52,6 +53,7 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
       items: orderItems,
       total: subtotal,
       status: "pending",
+      payment_method: paymentMethod,
     });
 
     if (dbError) {
@@ -72,33 +74,39 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
         city: form.city,
         items: orderItems,
         total: subtotal,
+        payment_method: paymentMethod,
       }),
     }).catch(() => {});
 
-    // Try Paymob, fall back to WhatsApp
-    try {
-      const res = await fetch("/api/paymob", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amount: subtotal, billing: form }),
-      });
-
-      const data = await res.json();
-
-      if (data.iframeUrl) {
-        window.location.href = data.iframeUrl;
-      } else {
+    if (paymentMethod === "online") {
+      // Try Paymob
+      try {
+        const res = await fetch("/api/paymob", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ amount: subtotal, billing: form }),
+        });
+        const data = await res.json();
+        if (data.iframeUrl) {
+          window.location.href = data.iframeUrl;
+          return;
+        }
         throw new Error("No iframe URL");
+      } catch {
+        setError("Payment setup failed. Please try cash on delivery.");
+        setLoading(false);
+        return;
       }
-    } catch {
-      const lines = items
-        .map((i) => `— ${i.product.name}, ${i.product.color}, Size ${i.size} × ${i.qty}`)
-        .join("\n");
-      const message = encodeURIComponent(
-        `Hi, I'd like to order:\n${lines}\n\nTotal: ${subtotal.toLocaleString()} EGP\n\nName: ${form.full_name}\nPhone: ${form.phone}\nAddress: ${form.address}, ${form.city}`
-      );
-      window.open(`https://wa.me/201551331420?text=${message}`, "_blank");
     }
+
+    // Cash on delivery — notify via WhatsApp
+    const lines = items
+      .map((i) => `— ${i.product.name}, ${i.product.color}, Size ${i.size} × ${i.qty}`)
+      .join("\n");
+    const message = encodeURIComponent(
+      `New order (Cash on Delivery):\n${lines}\n\nTotal: ${subtotal.toLocaleString()} EGP\n\nName: ${form.full_name}\nPhone: ${form.phone}\nAddress: ${form.address}, ${form.city}`
+    );
+    window.open(`https://wa.me/201551331420?text=${message}`, "_blank");
 
     onSuccess();
   };
@@ -175,6 +183,43 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
           </div>
         </div>
 
+        {/* Payment method toggle */}
+        <div className="mt-6">
+          <p className="eyebrow text-[10px] text-muted-foreground mb-3">Payment Method</p>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              onClick={() => setPaymentMethod("cod")}
+              className={`py-3 px-4 text-sm border transition-colors ${
+                paymentMethod === "cod"
+                  ? "border-foreground bg-foreground text-background"
+                  : "border-border text-foreground hover:border-foreground"
+              }`}
+            >
+              Cash on Delivery
+            </button>
+            <button
+              onClick={() => setPaymentMethod("online")}
+              className={`py-3 px-4 text-sm border transition-colors ${
+                paymentMethod === "online"
+                  ? "border-foreground bg-foreground text-background"
+                  : "border-border text-foreground hover:border-foreground"
+              }`}
+            >
+              Pay Online
+            </button>
+          </div>
+          {paymentMethod === "cod" && (
+            <p className="mt-2 text-xs text-muted-foreground">
+              Pay when your order arrives. We'll confirm via WhatsApp.
+            </p>
+          )}
+          {paymentMethod === "online" && (
+            <p className="mt-2 text-xs text-muted-foreground">
+              Secure card payment via Paymob.
+            </p>
+          )}
+        </div>
+
         {error && (
           <p className="mt-4 text-xs text-red-500">{error}</p>
         )}
@@ -189,11 +234,8 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
             disabled={loading}
             className="w-full bg-foreground text-background py-4 eyebrow hover:opacity-90 transition-opacity disabled:opacity-50"
           >
-            {loading ? "Processing..." : "Pay Now →"}
+            {loading ? "Processing..." : paymentMethod === "cod" ? "Place Order →" : "Pay Now →"}
           </button>
-          <p className="mt-3 text-xs text-muted-foreground text-center">
-            Secure payment via Paymob. Falls back to WhatsApp if needed.
-          </p>
         </div>
       </div>
     </div>
