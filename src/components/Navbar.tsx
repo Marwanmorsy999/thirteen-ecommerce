@@ -37,6 +37,7 @@ export function Navbar() {
               <Link to="/shop" className="hover:text-foreground transition-colors">Shop</Link>
               <Link to="/about" className="hover:text-foreground transition-colors">Journal</Link>
 		<Link to="/lookbook" className="hover:text-foreground transition-colors">Lookbook</Link>
+		<Link to="/info" className="hover:text-foreground transition-colors">Info</Link>
             </nav>
           </div>
           <Link

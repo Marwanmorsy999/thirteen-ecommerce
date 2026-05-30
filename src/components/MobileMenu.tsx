@@ -33,8 +33,10 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
         <nav className="flex flex-col px-6 py-8 gap-1">
           {[
             { to: "/shop", label: "Shop the Drop" },
+            { to: "/lookbook", label: "Lookbook" },
             { to: "/about", label: "Journal" },
             { to: "/about", label: "About 13" },
+            { to: "/info", label: "Info" },
           ].map((l, i) => (
             <Link
               key={i}
