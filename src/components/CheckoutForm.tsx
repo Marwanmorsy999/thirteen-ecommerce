@@ -27,70 +27,11 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
   };
 
   const handleSubmit = async () => {
-  if (!form.full_name || !form.phone || !form.address || !form.city) {
-    setError("Please fill in all fields.");
-    return;
-  }
-
-  setLoading(true);
-  setError("");
-
-  const orderItems: OrderItem[] = items.map((item) => ({
-    name: item.product.name,
-    color: item.product.color,
-    size: item.size,
-    qty: item.qty,
-    price: item.product.price,
-  }));
-
-  // Save to Supabase
-  const { error: dbError } = await supabase.from("orders").insert({
-    full_name: form.full_name,
-    phone: form.phone,
-    address: form.address,
-    city: form.city,
-    items: orderItems,
-    total: subtotal,
-    status: "pending",
-  });
-
-  if (dbError) {
-    setError("Something went wrong. Please try again.");
-    setLoading(false);
-    return;
-  }
-
-  // Call Paymob API
-  try {
-    const res = await fetch("/api/paymob", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        amount: subtotal,
-        billing: form,
-      }),
-    });
-
-    const data = await res.json();
-
-    if (data.iframeUrl) {
-      window.location.href = data.iframeUrl;
-    } else {
-      throw new Error("No iframe URL");
+    if (!form.full_name || !form.phone || !form.address || !form.city) {
+      setError("Please fill in all fields.");
+      return;
     }
-  } catch (err) {
-    // Fallback to WhatsApp if Paymob fails
-    const lines = items
-      .map((i) => `— ${i.product.name}, ${i.product.color}, Size ${i.size} × ${i.qty}`)
-      .join("\n");
-    const message = encodeURIComponent(
-      `Hi, I'd like to order:\n${lines}\n\nTotal: ${subtotal.toLocaleString()} EGP\n\nName: ${form.full_name}\nPhone: ${form.phone}\nAddress: ${form.address}, ${form.city}`
-    );
-    window.open(`https://wa.me/201551331420?text=${message}`, "_blank");
-  }
 
-  onSuccess();
-};
     setLoading(true);
     setError("");
 
@@ -119,7 +60,7 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
       return;
     }
 
-    // Send confirmation emails (fire and forget)
+    // Send confirmation email (fire and forget)
     fetch("/api/send-confirmation", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -132,18 +73,33 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
         items: orderItems,
         total: subtotal,
       }),
-    }).catch(() => {/* silently ignore email errors */});
+    }).catch(() => {});
 
-    // Send WhatsApp message
-    const lines = items
-      .map((i) => `— ${i.product.name}, ${i.product.color}, Size ${i.size} × ${i.qty}`)
-      .join("\n");
+    // Try Paymob, fall back to WhatsApp
+    try {
+      const res = await fetch("/api/paymob", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount: subtotal, billing: form }),
+      });
 
-    const message = encodeURIComponent(
-      `Hi, I'd like to order:\n${lines}\n\nTotal: ${subtotal.toLocaleString()} EGP\n\nName: ${form.full_name}\nPhone: ${form.phone}\nAddress: ${form.address}, ${form.city}`
-    );
+      const data = await res.json();
 
-    window.open(`https://wa.me/201551331420?text=${message}`, "_blank");
+      if (data.iframeUrl) {
+        window.location.href = data.iframeUrl;
+      } else {
+        throw new Error("No iframe URL");
+      }
+    } catch {
+      const lines = items
+        .map((i) => `— ${i.product.name}, ${i.product.color}, Size ${i.size} × ${i.qty}`)
+        .join("\n");
+      const message = encodeURIComponent(
+        `Hi, I'd like to order:\n${lines}\n\nTotal: ${subtotal.toLocaleString()} EGP\n\nName: ${form.full_name}\nPhone: ${form.phone}\nAddress: ${form.address}, ${form.city}`
+      );
+      window.open(`https://wa.me/201551331420?text=${message}`, "_blank");
+    }
+
     onSuccess();
   };
 
@@ -236,8 +192,7 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
             {loading ? "Processing..." : "Pay Now →"}
           </button>
           <p className="mt-3 text-xs text-muted-foreground text-center">
-  		Secure payment via Paymob. Falls back to WhatsApp if needed.
-	</p>
+            Secure payment via Paymob. Falls back to WhatsApp if needed.
           </p>
         </div>
       </div>
