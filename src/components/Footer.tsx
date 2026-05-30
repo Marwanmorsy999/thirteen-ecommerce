@@ -6,7 +6,7 @@ export function Footer() {
       <div className="px-5 md:px-10 py-16 md:py-20">
         <div className="grid grid-cols-2 md:grid-cols-12 gap-10">
           <div className="col-span-2 md:col-span-5">
-            <p className="display text-[clamp(3rem,9vw,7rem)] leading-[0.85]">13</p>
+            <p className="display text-[clamp(3rem,9vw,7rem)] leading-[0.85]">13 · ١٣</p>
             <p className="mt-4 text-sm text-muted-foreground max-w-xs">
               Heavyweight essentials, washed and built to outlast the season.
             </p>
