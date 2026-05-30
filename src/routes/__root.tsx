@@ -6,6 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Cursor } from "@/components/Cursor";
+import { BackToTop } from "@/components/BackToTop";
 
 function NotFoundComponent() {
   return (
@@ -75,6 +76,7 @@ function RootComponent() {
     <CartProvider>
       <div className="flex flex-col min-h-screen">
         <Cursor />
+	<BackToTop />
         <AnnouncementBar />
         <Navbar />
         <main key={location.pathname} className="flex-1 page-transition">
