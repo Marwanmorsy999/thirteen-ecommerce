@@ -44,7 +44,6 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
       price: item.product.price,
     }));
 
-    // Save to Supabase
     const { error: dbError } = await supabase.from("orders").insert({
       full_name: form.full_name,
       phone: form.phone,
@@ -62,7 +61,6 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
       return;
     }
 
-    // Send confirmation email (fire and forget)
     fetch("/api/send-confirmation", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -79,7 +77,6 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
     }).catch(() => {});
 
     if (paymentMethod === "online") {
-      // Try Paymob
       try {
         const res = await fetch("/api/paymob", {
           method: "POST",
@@ -98,8 +95,6 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
         return;
       }
     }
-
-    // Order saved to Supabase, nothing else needed
 
     onSuccess();
   };
@@ -176,7 +171,6 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
           </div>
         </div>
 
-        {/* Payment method toggle */}
         <div className="mt-6">
           <p className="eyebrow text-[10px] text-muted-foreground mb-3">Payment Method</p>
           <div className="grid grid-cols-2 gap-2">
@@ -203,7 +197,7 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
           </div>
           {paymentMethod === "cod" && (
             <p className="mt-2 text-xs text-muted-foreground">
-              Pay when your order arrives. We'll confirm via WhatsApp.
+              Pay when your order arrives.
             </p>
           )}
           {paymentMethod === "online" && (
