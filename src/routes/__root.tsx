@@ -75,7 +75,8 @@ function RootComponent() {
     <CartProvider>
       <div className="flex flex-col min-h-screen">
         <Cursor />
-	<BackToTop />
+        <BackToTop />
+        <EmailPopup />
         <AnnouncementBar />
         <Navbar />
         <main key={location.pathname} className="flex-1 page-transition">
@@ -85,8 +86,5 @@ function RootComponent() {
       </div>
       <CartDrawer />
     </CartProvider>
-	<Cursor />
-	<BackToTop />
-	<EmailPopup />
   );
 }
