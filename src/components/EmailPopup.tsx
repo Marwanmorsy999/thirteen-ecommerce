@@ -7,8 +7,9 @@ export function EmailPopup() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
-  const subscribed = localStorage.getItem("popup_subscribed");
-if (subscribed) return;
+  useEffect(() => {
+    const subscribed = localStorage.getItem("popup_subscribed");
+    if (subscribed) return;
 
     const timer = setTimeout(() => setVisible(true), 3000);
     return () => clearTimeout(timer);
@@ -16,7 +17,7 @@ if (subscribed) return;
 
   const dismiss = () => {
     setVisible(false);
-     };
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,7 +37,7 @@ if (subscribed) return;
       setStatus("success");
     }
 
-   localStorage.setItem("popup_subscribed", "true");
+    localStorage.setItem("popup_subscribed", "true");
     setTimeout(() => setVisible(false), 2000);
   };
 
@@ -44,15 +45,11 @@ if (subscribed) return;
 
   return (
     <>
-      {/* Backdrop */}
       <div
         className="fixed inset-0 bg-foreground/30 backdrop-blur-sm z-[70]"
         onClick={dismiss}
       />
-
-      {/* Popup */}
       <div className="fixed z-[80] bottom-0 left-0 right-0 md:bottom-auto md:left-auto md:right-8 md:top-1/2 md:-translate-y-1/2 md:w-[420px] bg-background border border-border p-8 md:p-10">
-        {/* Close */}
         <button
           onClick={dismiss}
           className="absolute top-4 right-4 p-1 hover:opacity-60 transition-opacity"
@@ -60,8 +57,6 @@ if (subscribed) return;
         >
           <X className="w-4 h-4" strokeWidth={1.4} />
         </button>
-
-        {/* Content */}
         <p className="eyebrow text-muted-foreground">Early Access</p>
         <h2 className="display text-3xl md:text-4xl mt-3 leading-tight">
           Be first to the drop.
@@ -69,7 +64,6 @@ if (subscribed) return;
         <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
           Join the list. Get notified before anyone else when new pieces drop.
         </p>
-
         {status === "success" ? (
           <p className="mt-8 eyebrow text-sm">You're on the list ✓</p>
         ) : (
