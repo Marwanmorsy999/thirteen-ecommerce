@@ -99,14 +99,7 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
       }
     }
 
-    // Cash on delivery — notify via WhatsApp
-    const lines = items
-      .map((i) => `— ${i.product.name}, ${i.product.color}, Size ${i.size} × ${i.qty}`)
-      .join("\n");
-    const message = encodeURIComponent(
-      `New order (Cash on Delivery):\n${lines}\n\nTotal: ${subtotal.toLocaleString()} EGP\n\nName: ${form.full_name}\nPhone: ${form.phone}\nAddress: ${form.address}, ${form.city}`
-    );
-    window.open(`https://wa.me/201551331420?text=${message}`, "_blank");
+    // Order saved to Supabase, nothing else needed
 
     onSuccess();
   };
