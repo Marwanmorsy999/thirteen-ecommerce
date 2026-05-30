@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Cursor } from "@/components/Cursor";
 import { BackToTop } from "@/components/BackToTop";
+import { EmailPopup } from "@/components/EmailPopup";
 
 function NotFoundComponent() {
   return (
@@ -84,5 +85,8 @@ function RootComponent() {
       </div>
       <CartDrawer />
     </CartProvider>
+	<Cursor />
+	<BackToTop />
+	<EmailPopup />
   );
 }
