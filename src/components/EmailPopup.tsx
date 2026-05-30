@@ -7,9 +7,8 @@ export function EmailPopup() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
-  useEffect(() => {
-    const dismissed = localStorage.getItem("popup_dismissed");
-    if (dismissed) return;
+  const subscribed = localStorage.getItem("popup_subscribed");
+if (subscribed) return;
 
     const timer = setTimeout(() => setVisible(true), 3000);
     return () => clearTimeout(timer);
@@ -17,8 +16,7 @@ export function EmailPopup() {
 
   const dismiss = () => {
     setVisible(false);
-    localStorage.setItem("popup_dismissed", "true");
-  };
+     };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,7 +36,7 @@ export function EmailPopup() {
       setStatus("success");
     }
 
-    localStorage.setItem("popup_dismissed", "true");
+   localStorage.setItem("popup_subscribed", "true");
     setTimeout(() => setVisible(false), 2000);
   };
 
