@@ -53,9 +53,9 @@ export function Navbar() {
             <button aria-label="Search" className="hidden md:inline-flex">
               <Search className="w-[18px] h-[18px]" strokeWidth={1.4} />
             </button>
-            <Link to="/about" className="hidden md:inline-flex hover:opacity-70">
-              Account
-            </Link>
+            <Link to="/account" className="hidden md:inline-flex hover:opacity-70">
+  		Account
+		</Link>
             <button
               onClick={open}
               className="inline-flex items-center gap-1.5 hover:opacity-70"
