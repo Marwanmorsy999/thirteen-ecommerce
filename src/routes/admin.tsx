@@ -16,6 +16,8 @@ function AdminPage() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(false);
   const [filter, setFilter] = useState<string>("all");
+  const [search, setSearch] = useState("");
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   useEffect(() => {
     document.title = "Admin — 13";
@@ -48,7 +50,29 @@ function AdminPage() {
     );
   };
 
-  const filteredOrders = filter === "all" ? orders : orders.filter((o) => o.status === filter);
+  const deleteOrder = async (id: string) => {
+    if (!confirm("Delete this order? This cannot be undone.")) return;
+    setDeletingId(id);
+    await supabase.from("orders").delete().eq("id", id);
+    setOrders((prev) => prev.filter((o) => o.id !== id));
+    setDeletingId(null);
+  };
+
+  const filteredOrders = orders
+    .filter((o) => filter === "all" || o.status === filter)
+    .filter((o) => {
+      if (!search.trim()) return true;
+      const q = search.toLowerCase();
+      return (
+        o.full_name?.toLowerCase().includes(q) ||
+        o.phone?.toLowerCase().includes(q) ||
+        (o as any).email?.toLowerCase().includes(q)
+      );
+    });
+
+  const totalRevenue = orders
+    .filter((o) => o.status !== "cancelled")
+    .reduce((sum, o) => sum + (o.total ?? 0), 0);
 
   const statusColor = (status: string) => {
     if (status === "pending") return "bg-yellow-100 text-yellow-800";
@@ -86,7 +110,7 @@ function AdminPage() {
 
   return (
     <div className="px-5 md:px-10 pt-12 pb-32 max-w-6xl mx-auto">
-      <div className="flex items-center justify-between mb-10">
+      <div className="flex items-center justify-between mb-6">
         <div>
           <p className="eyebrow text-muted-foreground">13 — Admin</p>
           <h1 className="display text-3xl mt-1">Orders</h1>
@@ -101,6 +125,35 @@ function AdminPage() {
           </button>
         </div>
       </div>
+
+      {/* Revenue summary */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        <div className="border border-border p-4">
+          <p className="eyebrow text-[10px] text-muted-foreground mb-1">Total Revenue</p>
+          <p className="display text-xl tabular-nums">{totalRevenue.toLocaleString()} EGP</p>
+        </div>
+        <div className="border border-border p-4">
+          <p className="eyebrow text-[10px] text-muted-foreground mb-1">Orders</p>
+          <p className="display text-xl">{orders.length}</p>
+        </div>
+        <div className="border border-border p-4">
+          <p className="eyebrow text-[10px] text-muted-foreground mb-1">Pending</p>
+          <p className="display text-xl">{orders.filter((o) => o.status === "pending").length}</p>
+        </div>
+        <div className="border border-border p-4">
+          <p className="eyebrow text-[10px] text-muted-foreground mb-1">Delivered</p>
+          <p className="display text-xl">{orders.filter((o) => o.status === "delivered").length}</p>
+        </div>
+      </div>
+
+      {/* Search */}
+      <input
+        type="text"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        placeholder="Search by name, phone, or email…"
+        className="w-full border border-border bg-transparent px-4 py-2.5 text-sm outline-none focus:border-foreground transition-colors placeholder:text-muted-foreground/50 mb-4"
+      />
 
       {/* Filter tabs */}
       <div className="flex gap-2 mb-8 flex-wrap">
@@ -122,7 +175,7 @@ function AdminPage() {
       {loading ? (
         <p className="text-sm text-muted-foreground">Loading orders...</p>
       ) : filteredOrders.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No orders yet.</p>
+        <p className="text-sm text-muted-foreground">No orders found.</p>
       ) : (
         <div className="space-y-4">
           {filteredOrders.map((order) => (
@@ -131,6 +184,9 @@ function AdminPage() {
                 <div>
                   <p className="font-medium">{order.full_name}</p>
                   <p className="text-sm text-muted-foreground mt-0.5">{order.phone}</p>
+                  {(order as any).email && (
+                    <p className="text-sm text-muted-foreground">{(order as any).email}</p>
+                  )}
                   <p className="text-sm text-muted-foreground">{order.address}, {order.city}</p>
                 </div>
                 <div className="text-right">
@@ -138,7 +194,7 @@ function AdminPage() {
                   <p className="text-xs text-muted-foreground mt-0.5">
                     {new Date(order.created_at!).toLocaleDateString("en-GB", {
                       day: "numeric", month: "short", year: "numeric",
-                      hour: "2-digit", minute: "2-digit"
+                      hour: "2-digit", minute: "2-digit",
                     })}
                   </p>
                 </div>
@@ -158,7 +214,7 @@ function AdminPage() {
                 ))}
               </div>
 
-              {/* Status */}
+              {/* Status + actions */}
               <div className="flex items-center gap-3 flex-wrap">
                 <span className={`eyebrow text-[10px] px-2 py-1 rounded-sm ${statusColor(order.status!)}`}>
                   {order.status}
@@ -182,6 +238,13 @@ function AdminPage() {
                 >
                   WhatsApp →
                 </a>
+                <button
+                  onClick={() => deleteOrder(order.id!)}
+                  disabled={deletingId === order.id}
+                  className="eyebrow text-[10px] text-red-500 underline underline-offset-4 hover:text-red-700 transition-colors disabled:opacity-40"
+                >
+                  {deletingId === order.id ? "Deleting…" : "Delete"}
+                </button>
               </div>
             </div>
           ))}
