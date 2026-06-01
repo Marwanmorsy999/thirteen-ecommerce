@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState , useEffect } from "react";
 import { X } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import type { OrderItem } from "@/lib/supabase";
@@ -35,6 +35,29 @@ export function CheckoutForm({ items, subtotal, onClose, onSuccess }: CheckoutFo
 
     setLoading(true);
     setError("");
+
+useEffect(() => {
+  supabase.auth.getSession().then(async ({ data: { session } }) => {
+    if (!session?.user) return;
+    const { data } = await supabase
+      .from("profiles")
+      .select("*")
+      .eq("id", session.user.id)
+      .single();
+    if (data) {
+      setForm((f) => ({
+        ...f,
+        full_name: data.full_name ?? f.full_name,
+        phone: data.phone ?? f.phone,
+        address: data.address ?? f.address,
+        city: data.city ?? f.city,
+      }));
+    }
+    if (session.user.email) {
+      setForm((f) => ({ ...f, email: session.user.email ?? f.email }));
+    }
+  });
+}, []);
 
     const orderItems: OrderItem[] = items.map((item) => ({
       name: item.product.name,
