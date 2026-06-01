@@ -48,9 +48,13 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             </Link>
           ))}
         </nav>
-        <div className="mt-auto px-6 py-6 eyebrow text-muted-foreground">
-          Account · Search · Contact
-        </div>
+        <div className="mt-auto px-6 py-6 eyebrow text-muted-foreground flex gap-4">
+  <Link to="/account" onClick={onClose} className="hover:opacity-70">Account</Link>
+  <span>·</span>
+  <span>Search</span>
+  <span>·</span>
+  <span>Contact</span>
+</div>
       </aside>
     </div>
   );
