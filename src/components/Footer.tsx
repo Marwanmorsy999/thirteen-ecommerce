@@ -1,5 +1,37 @@
 import { Link } from "@tanstack/react-router";
 
+const columns = [
+  {
+    title: "Shop",
+    links: [
+      { label: "New Arrivals", to: "/shop" },
+      { label: "Tops", to: "/shop" },
+      { label: "Bottoms", to: "/shop" },
+      { label: "Outerwear", to: "/shop" },
+      { label: "Archive", to: "/shop" },
+    ],
+  },
+  {
+    title: "Help",
+    links: [
+      { label: "Shipping", to: "/info" },
+      { label: "Returns", to: "/info" },
+      { label: "Size Guide", to: "/info" },
+      { label: "Care", to: "/info" },
+      { label: "Contact", to: "/info" },
+    ],
+  },
+  {
+    title: "House",
+    links: [
+      { label: "About", to: "/about" },
+      { label: "Journal", to: "/about" },
+      { label: "Stockists", to: "/info" },
+      { label: "Press", to: "/info" },
+    ],
+  },
+];
+
 export function Footer() {
   return (
     <footer className="mt-32 border-t border-border bg-background">
@@ -11,28 +43,14 @@ export function Footer() {
               Heavyweight essentials, washed and built to outlast the season.
             </p>
           </div>
-
-          {[
-            {
-              title: "Shop",
-              links: ["New Arrivals", "Tops", "Bottoms", "Outerwear", "Archive"],
-            },
-            {
-              title: "Help",
-              links: ["Shipping", "Returns", "Size Guide", "Care", "Contact"],
-            },
-            {
-              title: "House",
-              links: ["About", "Journal", "Stockists", "Press"],
-            },
-          ].map((col) => (
+          {columns.map((col) => (
             <div key={col.title} className="md:col-span-2 space-y-3">
               <p className="eyebrow text-muted-foreground">{col.title}</p>
               <ul className="space-y-2 text-sm">
                 {col.links.map((l) => (
-                  <li key={l}>
-                    <Link to="/shop" className="hover:opacity-60 transition-opacity">
-                      {l}
+                  <li key={l.label}>
+                    <Link to={l.to} className="hover:opacity-60 transition-opacity">
+                      {l.label}
                     </Link>
                   </li>
                 ))}
@@ -40,7 +58,6 @@ export function Footer() {
             </div>
           ))}
         </div>
-
         <div className="mt-16 pt-6 border-t border-border flex flex-col md:flex-row gap-3 justify-between text-xs text-muted-foreground">
           <p>© {new Date().getFullYear()} 13 Studios — All rights reserved.</p>
           <p>Privacy · Terms · Cookies</p>
