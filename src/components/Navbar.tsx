@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useCart } from "@/lib/cart";
 import { useState, useEffect } from "react";
 import { MobileMenu } from "./MobileMenu";
+import { ShoppingBag, Menu } from "lucide-react";
 
 export function Navbar() {
   const { open, count } = useCart();
