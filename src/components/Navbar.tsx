@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { Search, ShoppingBag, Menu } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { useState, useEffect } from "react";
 import { MobileMenu } from "./MobileMenu";
@@ -50,10 +49,8 @@ export function Navbar() {
             13
           </Link>
           <div className="flex items-center justify-end gap-5 eyebrow">
-            <button aria-label="Search" className="hidden md:inline-flex">
-              <Search className="w-[18px] h-[18px]" strokeWidth={1.4} />
-            </button>
-            <Link to="/account" className="hidden md:inline-flex hover:opacity-70">
+                        
+              <Link to="/account" className="hidden md:inline-flex hover:opacity-70">
   		Account
 		</Link>
             <button
