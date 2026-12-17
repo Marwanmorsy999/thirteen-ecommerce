@@ -1,66 +1,60 @@
 import { Link } from "@tanstack/react-router";
-import { useCart } from "@/lib/cart";
-import { useState, useEffect } from "react";
+import { Menu, ShoppingBag } from "lucide-react";
+import { useEffect, useState } from "react";
 import { MobileMenu } from "./MobileMenu";
-import { ShoppingBag, Menu } from "lucide-react";
 
-export function Navbar() {
-  const { open, count } = useCart();
+export function Navbar({ onOpenBag }: { onOpenBag: () => void }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <>
       <header
-        className={`sticky top-0 z-40 border-b transition-all duration-300 ${
-          scrolled
-            ? "bg-background/95 backdrop-blur-xl border-border/60 h-11 md:h-12"
-            : "bg-background/80 backdrop-blur-xl border-border/60 h-14 md:h-16"
+        className={`sticky top-0 z-40 border-b border-border/60 backdrop-blur-xl transition-all duration-300 ${
+          scrolled ? "h-11 bg-background/95 md:h-12" : "h-14 bg-background/80 md:h-16"
         }`}
       >
-        <div className={`grid grid-cols-3 items-center px-5 md:px-10 h-full transition-all duration-300`}>
+        <div className="grid h-full grid-cols-3 items-center px-5 transition-all duration-300 md:px-10">
           <div className="flex items-center gap-6">
             <button
               onClick={() => setMenuOpen(true)}
-              className="md:hidden -ml-1 p-1"
+              className="-ml-1 p-1 md:hidden"
               aria-label="Open menu"
+              aria-expanded={menuOpen}
             >
-              <Menu className="w-5 h-5" strokeWidth={1.5} />
+              <Menu className="h-5 w-5" strokeWidth={1.5} />
             </button>
-            <nav className="hidden md:flex items-center gap-7 eyebrow text-foreground/80">
-              <Link to="/shop" className="hover:text-foreground transition-colors">Shop</Link>
-              <Link to="/about" className="hover:text-foreground transition-colors">Journal</Link>
-		<Link to="/lookbook" className="hover:text-foreground transition-colors">Lookbook</Link>
-		<Link to="/info" className="hover:text-foreground transition-colors">Info</Link>
+            <nav
+              aria-label="Main navigation"
+              className="hidden items-center gap-7 eyebrow text-foreground/80 md:flex"
+            >
+              <Link to="/" className="transition-colors hover:text-foreground">
+                Home
+              </Link>
+              <Link to="/shop" className="transition-colors hover:text-foreground">
+                Shop
+              </Link>
             </nav>
           </div>
-          <Link
-            to="/"
-            className={`display text-center tracking-tight transition-all duration-300 ${
-              scrolled ? "text-xl md:text-2xl" : "text-2xl md:text-[28px]"
-            }`}
-            aria-label="13 — home"
-          >
-            13
-          </Link>
-          <div className="flex items-center justify-end gap-5 eyebrow">
-                        
-              <Link to="/account" className="hidden md:inline-flex hover:opacity-70">
-  		Account
-		</Link>
+
+          <div aria-hidden="true" />
+
+          <div className="flex items-center justify-end">
             <button
-              onClick={open}
-              className="inline-flex items-center gap-1.5 hover:opacity-70"
-              aria-label="Open cart"
+              onClick={onOpenBag}
+              className="inline-flex items-center gap-1.5 eyebrow transition-opacity hover:opacity-70"
+              aria-label="Open shopping bag, 0 items"
             >
-              <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={1.4} />
-              <span className="tabular-nums">({count})</span>
+              <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.4} />
+              <span aria-hidden="true" className="tabular-nums">
+                (0)
+              </span>
             </button>
           </div>
         </div>

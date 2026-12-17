@@ -16,19 +16,11 @@ export default defineConfig({
   build: {
     outDir: "dist",
     sourcemap: false,
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          vendor: ["react", "react-dom"],
-          router: ["@tanstack/react-router"],
-          ui: ["@radix-ui/react-dialog", "@radix-ui/react-dropdown-menu", "@radix-ui/react-slot"],
-          recharts: ["recharts"],
-        },
-      },
-    },
   },
   server: {
+    host: "0.0.0.0",
     port: 5173,
-    open: true,
+    open: false,
+    allowedHosts: true,
   },
 });

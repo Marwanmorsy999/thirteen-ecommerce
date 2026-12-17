@@ -3,205 +3,102 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>13 — Heavyweight Essentials</title>
-    <meta name="description" content="13 is a premium streetwear label crafting heavyweight, washed essentials. Oversized basics, built to outlast the season." />
-    <meta property="og:title" content="13 — Heavyweight Essentials" />
-    <meta property="og:description" content="Premium washed heavyweight essentials." />
+    <meta name="theme-color" content="#fafafa" />
+    <title>Storefront</title>
+    <meta name="description" content="A clean, unbranded storefront starter with home and shop pages." />
+    <meta property="og:title" content="Storefront" />
+    <meta property="og:description" content="A clean, unbranded storefront starter." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="13 — Heavyweight Essentials" />
+    <meta name="twitter:title" content="Storefront" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <style>
-      /* Cursor — desktop only */
-      #cursor-dot, #cursor-ring { display: none; }
-      @media (pointer: fine) {
-        #cursor-dot { display: block; position: fixed; width: 10px; height: 10px; background: #111; border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); opacity: 0; }
-        #cursor-ring { display: block; position: fixed; width: 40px; height: 40px; border: 1.5px solid #111; border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); transition: width 0.2s, height 0.2s, opacity 0.2s; opacity: 0; }
-        * { cursor: none !important; }
-      }
-
-      /* Loader */
-      #loader { position: fixed; inset: 0; background: #ffffff; display: flex; align-items: center; justify-content: center; z-index: 99999; transition: opacity 0.5s ease, visibility 0.5s ease; }
-      #loader.hidden { opacity: 0; visibility: hidden; }
-
-      /* Audio player — desktop only, bottom-right, above back-to-top */
-      #audio-player {
+      #cursor-dot,
+      #cursor-ring {
         display: none;
       }
+
       @media (pointer: fine) {
-        #audio-player {
-          display: flex;
+        #cursor-dot {
           position: fixed;
-          bottom: 80px;
-          right: 24px;
-          z-index: 1000;
-          align-items: center;
-          gap: 10px;
-          background: #ffffff;
-          border: 1px solid #e0e0e0;
-          padding: 10px 14px;
-          font-family: 'Inter Tight', sans-serif;
-          font-size: 10px;
-          font-weight: 600;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          color: #111;
+          z-index: 9999;
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+          background: #111;
+          pointer-events: none;
+          transform: translate(-50%, -50%);
           opacity: 0;
-          transition: opacity 0.4s ease;
         }
-        #audio-player.visible { opacity: 1; }
-      }
-      #audio-play-btn {
-        background: none;
-        border: none;
-        cursor: none;
-        padding: 0;
-        display: flex;
-        align-items: center;
-        color: #111;
-        flex-shrink: 0;
-      }
-      #audio-play-btn:hover { opacity: 0.5; }
-      #audio-track-name { white-space: nowrap; color: #888; }
-      #audio-volume {
-        -webkit-appearance: none;
-        appearance: none;
-        width: 60px;
-        height: 1px;
-        background: #111;
-        outline: none;
-        cursor: none;
-      }
-      #audio-volume::-webkit-slider-thumb {
-        -webkit-appearance: none;
-        width: 8px;
-        height: 8px;
-        background: #111;
-        border-radius: 50%;
-        cursor: none;
-      }
-      #audio-volume::-moz-range-thumb {
-        width: 8px;
-        height: 8px;
-        background: #111;
-        border-radius: 50%;
-        border: none;
-        cursor: none;
+
+        #cursor-ring {
+          position: fixed;
+          z-index: 9998;
+          width: 40px;
+          height: 40px;
+          border: 1.5px solid #111;
+          border-radius: 50%;
+          pointer-events: none;
+          transform: translate(-50%, -50%);
+          transition: opacity 0.2s ease;
+          opacity: 0;
+        }
+
+        #cursor-dot,
+        #cursor-ring {
+          display: block;
+        }
+
+        html.custom-cursor,
+        html.custom-cursor * {
+          cursor: none !important;
+        }
       }
     </style>
-
-    <script type="text/javascript">
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "wzap08b7gd");
-    </script>
   </head>
   <body>
-    <div id="loader">
-      <img src="/logo1.jpg" alt="Talatashr Studios" style="width: clamp(180px, 40vw, 320px); height: auto;" />
-    </div>
-
-    <div id="cursor-dot"></div>
-    <div id="cursor-ring"></div>
+    <div id="cursor-dot" aria-hidden="true"></div>
+    <div id="cursor-ring" aria-hidden="true"></div>
     <div id="root"></div>
-
-    <audio id="bgMusic" loop>
-      <source src="/track.mp3" type="audio/mpeg">
-    </audio>
-
-    <!-- Audio Player -->
-    <div id="audio-player">
-      <button id="audio-play-btn" aria-label="Play/Pause">
-        <svg id="icon-play" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-          <polygon points="5,3 19,12 5,21"/>
-        </svg>
-        <svg id="icon-pause" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none">
-          <rect x="6" y="4" width="4" height="16"/>
-          <rect x="14" y="4" width="4" height="16"/>
-        </svg>
-      </button>
-      <span id="audio-track-name">Now Playing</span>
-      <input id="audio-volume" type="range" min="0" max="1" step="0.01" value="0.25" aria-label="Volume" />
-    </div>
-
     <script type="module" src="/src/main.tsx"></script>
-
     <script>
-      const music = document.getElementById('bgMusic');
-      const player = document.getElementById('audio-player');
-      const playBtn = document.getElementById('audio-play-btn');
-      const iconPlay = document.getElementById('icon-play');
-      const iconPause = document.getElementById('icon-pause');
-      const volumeSlider = document.getElementById('audio-volume');
+      if (window.matchMedia("(pointer: fine)").matches) {
+        document.documentElement.classList.add("custom-cursor");
 
-      music.volume = 0.25;
+        const dot = document.getElementById("cursor-dot");
+        const ring = document.getElementById("cursor-ring");
+        let ringX = 0;
+        let ringY = 0;
+        let mouseX = 0;
+        let mouseY = 0;
 
-      function showPlayer() {
-        player.classList.add('visible');
-      }
-
-      // Play on first interaction
-      document.addEventListener('click', function () {
-        music.play().catch(() => {});
-        iconPlay.style.display = 'none';
-        iconPause.style.display = 'block';
-      }, { once: true });
-
-      // Play/pause toggle
-      playBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (music.paused) {
-          music.play().catch(() => {});
-          iconPlay.style.display = 'none';
-          iconPause.style.display = 'block';
-        } else {
-          music.pause();
-          iconPlay.style.display = 'block';
-          iconPause.style.display = 'none';
-        }
-      });
-
-      // Volume control
-      volumeSlider.addEventListener('input', function () {
-        music.volume = parseFloat(this.value);
-      });
-
-      // Cursor — only runs on pointer:fine devices
-      if (window.matchMedia('(pointer: fine)').matches) {
-        const dot = document.getElementById('cursor-dot');
-        const ring = document.getElementById('cursor-ring');
-        let rx = 0, ry = 0, mx = 0, my = 0;
-        window.addEventListener('mousemove', function(e) {
-          mx = e.clientX; my = e.clientY;
-          dot.style.left = mx + 'px'; dot.style.top = my + 'px';
-          dot.style.opacity = 1; ring.style.opacity = 1;
+        window.addEventListener("mousemove", (event) => {
+          mouseX = event.clientX;
+          mouseY = event.clientY;
+          if (!dot || !ring) return;
+          dot.style.left = `${mouseX}px`;
+          dot.style.top = `${mouseY}px`;
+          dot.style.opacity = "1";
+          ring.style.opacity = "1";
         });
-        (function animate() {
-          rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
-          ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-          requestAnimationFrame(animate);
-        })();
-      }
 
-      // Loader
-      window.addEventListener('load', function() {
-        setTimeout(function() {
-          var loader = document.getElementById('loader');
-          if (loader) loader.classList.add('hidden');
-          setTimeout(showPlayer, 600);
-        }, 1200);
-      });
-      setTimeout(function() {
-        var loader = document.getElementById('loader');
-        if (loader) loader.classList.add('hidden');
-        setTimeout(showPlayer, 600);
-      }, 3000);
+        const animateCursor = () => {
+          ringX += (mouseX - ringX) * 0.12;
+          ringY += (mouseY - ringY) * 0.12;
+          if (ring) {
+            ring.style.left = `${ringX}px`;
+            ring.style.top = `${ringY}px`;
+          }
+          requestAnimationFrame(animateCursor);
+        };
+
+        animateCursor();
+      }
     </script>
   </body>
 </html>
