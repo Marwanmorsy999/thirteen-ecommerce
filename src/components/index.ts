@@ -48,10 +48,9 @@ export { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 export { Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarSeparator, MenubarLabel, MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarPortal, MenubarSubContent, MenubarSubTrigger, MenubarGroup, MenubarSub, MenubarShortcut } from "./ui/menubar";
 export { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInput, SidebarInset, SidebarMenu, SidebarMenuAction, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarRail, SidebarSeparator, SidebarTrigger, useSidebar } from "./ui/sidebar";
 
-// ─── Custom components ────────────────────────────────────────────────────────
+// ─── Storefront shell ─────────────────────────────────────────────────────────
 export { Navbar } from "./Navbar";
 export { Footer } from "./Footer";
 export { CartDrawer } from "./CartDrawer";
-export { AnnouncementBar } from "./AnnouncementBar";
 export { ProductCard } from "./ProductCard";
 export { MobileMenu } from "./MobileMenu";

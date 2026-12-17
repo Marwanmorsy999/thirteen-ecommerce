@@ -1,43 +1,22 @@
-import { Link } from "@tanstack/react-router";
 import type { Product } from "@/lib/products";
 
 export function ProductCard({ product }: { product: Product }) {
-  const soldOut = product.stock === 0;
-  const lowStock = product.stock > 0 && product.stock <= 3;
   return (
-    <Link
-      to="/product/$slug"
-      params={{ slug: product.slug }}
-      className="group block"
-    >
-      <div className="relative aspect-[4/5] bg-muted overflow-hidden card-img-stack">
-        <img
-          src={product.images[0]}
-          alt={product.name}
-          loading="lazy"
-          className="primary absolute inset-0 w-full h-full object-cover"
-        />
-        {product.images[1] && (
+    <article className="group">
+      <div className="aspect-[4/5] overflow-hidden bg-muted">
+        {product.image && (
           <img
-            src={product.images[1]}
-            alt=""
+            src={product.image}
+            alt={product.name}
             loading="lazy"
-            className="secondary absolute inset-0 w-full h-full object-cover opacity-0"
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
           />
         )}
-        {(lowStock || soldOut) && (
-          <span className="absolute top-3 left-3 eyebrow text-[10px] bg-background/90 backdrop-blur px-2 py-1">
-            {soldOut ? "Sold out" : "Low stock"}
-          </span>
-        )}
       </div>
-      <div className="pt-4 flex justify-between items-baseline gap-3">
-        <div>
-          <p className="text-sm tracking-tight">{product.name}</p>
-          <p className="text-xs text-muted-foreground mt-0.5">{product.color}</p>
-        </div>
-        <p className="text-sm tabular-nums">{product.price.toLocaleString()} EGP</p>
+      <div className="flex items-baseline justify-between gap-3 pt-4">
+        <p className="text-sm tracking-tight">{product.name}</p>
+        {product.price && <p className="text-sm tabular-nums">{product.price}</p>}
       </div>
-    </Link>
+    </article>
   );
 }
