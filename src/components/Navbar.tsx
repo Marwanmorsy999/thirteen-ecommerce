@@ -1,14 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, ShoppingBag } from "lucide-react";
 import { useEffect, useState } from "react";
+import brandWordmark from "@/assets/brand-wordmark.png";
 import { MobileMenu } from "./MobileMenu";
 
-export function Navbar({ onOpenBag }: { onOpenBag: () => void }) {
+export function Navbar({ bagCount, onOpenBag }: { bagCount: number; onOpenBag: () => void }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
+    const onScroll = () => setScrolled(window.scrollY > 48);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -16,15 +17,15 @@ export function Navbar({ onOpenBag }: { onOpenBag: () => void }) {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 border-b border-border/60 backdrop-blur-xl transition-all duration-300 ${
-          scrolled ? "h-11 bg-background/95 md:h-12" : "h-14 bg-background/80 md:h-16"
+        className={`sticky top-0 z-40 border-b border-white/15 text-background backdrop-blur-xl transition-all duration-300 ${
+          scrolled ? "h-14 bg-field/95" : "h-[72px] bg-field"
         }`}
       >
-        <div className="grid h-full grid-cols-3 items-center px-5 transition-all duration-300 md:px-10">
-          <div className="flex items-center gap-6">
+        <div className="grid h-full grid-cols-3 items-center px-5 md:px-10">
+          <div className="flex items-center gap-8">
             <button
               onClick={() => setMenuOpen(true)}
-              className="-ml-1 p-1 md:hidden"
+              className="-ml-1 p-1 text-white md:hidden"
               aria-label="Open menu"
               aria-expanded={menuOpen}
             >
@@ -32,29 +33,34 @@ export function Navbar({ onOpenBag }: { onOpenBag: () => void }) {
             </button>
             <nav
               aria-label="Main navigation"
-              className="hidden items-center gap-7 eyebrow text-foreground/80 md:flex"
+              className="hidden items-center gap-7 eyebrow text-white/70 md:flex"
             >
-              <Link to="/" className="transition-colors hover:text-foreground">
+              <Link to="/" className="transition-colors hover:text-white">
                 Home
               </Link>
-              <Link to="/shop" className="transition-colors hover:text-foreground">
+              <Link to="/shop" className="transition-colors hover:text-white">
                 Shop
               </Link>
             </nav>
           </div>
 
-          <div aria-hidden="true" />
+          <Link to="/" aria-label="We Run Nothing home" className="justify-self-center">
+            <img
+              src={brandWordmark}
+              alt="We Run Nothing"
+              className="block w-[122px] md:w-[154px]"
+            />
+          </Link>
 
           <div className="flex items-center justify-end">
             <button
               onClick={onOpenBag}
-              className="inline-flex items-center gap-1.5 eyebrow transition-opacity hover:opacity-70"
-              aria-label="Open shopping bag, 0 items"
+              className="inline-flex items-center gap-2 eyebrow text-white transition-opacity hover:opacity-65"
+              aria-label={`Open bag, ${bagCount} ${bagCount === 1 ? "item" : "items"}`}
             >
               <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.4} />
-              <span aria-hidden="true" className="tabular-nums">
-                (0)
-              </span>
+              <span className="hidden sm:inline">Bag</span>
+              <span className="tabular-nums">({bagCount})</span>
             </button>
           </div>
         </div>
