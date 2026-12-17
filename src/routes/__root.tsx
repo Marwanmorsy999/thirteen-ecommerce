@@ -1,15 +1,10 @@
-import { useCallback, useState } from "react";
-import {
-  Link,
-  Outlet,
-  createRootRoute,
-  useLocation,
-  useRouter,
-} from "@tanstack/react-router";
+import { Link, Outlet, createRootRoute, useLocation, useRouter } from "@tanstack/react-router";
 import { BackToTop } from "@/components/BackToTop";
 import { CartDrawer } from "@/components/CartDrawer";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import { BagProvider } from "@/lib/bag";
+import { useBag } from "@/lib/use-bag";
 
 function NotFoundComponent() {
   return (
@@ -65,20 +60,32 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
+  return (
+    <BagProvider>
+      <StorefrontLayout />
+    </BagProvider>
+  );
+}
+
+function StorefrontLayout() {
   const location = useLocation();
-  const [bagOpen, setBagOpen] = useState(false);
-  const openBag = useCallback(() => setBagOpen(true), []);
-  const closeBag = useCallback(() => setBagOpen(false), []);
+  const { items, count, isOpen, open, close, remove, setQuantity } = useBag();
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Navbar onOpenBag={openBag} />
+      <Navbar bagCount={count} onOpenBag={open} />
       <main key={location.pathname} className="page-transition flex-1">
         <Outlet />
       </main>
       <Footer />
       <BackToTop />
-      <CartDrawer open={bagOpen} onClose={closeBag} />
+      <CartDrawer
+        open={isOpen}
+        onClose={close}
+        items={items}
+        onRemove={remove}
+        onQuantityChange={setQuantity}
+      />
     </div>
   );
 }

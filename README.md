@@ -1,6 +1,6 @@
-# Storefront starter
+# We Run Nothing — Field Edition
 
-A clean, unbranded storefront shell with two routes: Home (`/`) and Shop (`/shop`). The existing editorial layout, restrained palette, typography, responsive navigation, and bag drawer remain in place; previous identity, catalog content, media, and integrations have been removed.
+An image-led, two-page storefront for the supplied camouflage-trouser campaign: Home (`/`) and Shop (`/shop`). The brand wordmark supplied by the user is used in the navigation, mobile menu, and footer. Campaign imagery is optimized as WebP; the white wordmark is kept transparent for dark backgrounds.
 
 ## Local development
 
@@ -15,29 +15,32 @@ Open the URL printed by Vite. To create a production build:
 npm run build
 ```
 
-Other checks:
+Checks:
 
 ```bash
 npm run type-check
 npm run lint
 ```
 
-## Add a catalog
+## Catalog and bag
 
-The Shop page starts empty by design. Add products to `src/lib/products.ts`; the shared product card accepts a name, optional price, and optional image URL/import. Set `featured: true` to include a product in the Home page feature area.
+The sample catalog lives in `src/lib/products.ts` and uses the two supplied model photos for its colorways. Product prices and checkout are not configured yet; add confirmed pricing and store details before enabling checkout.
 
-No logo, product photos, sound files, customer data, or brand copy are included. Add new brand assets and copy only when ready.
+The bag supports adding, removing, and changing quantities in the current session. It is not connected to a payment provider.
 
 ## Project layout
 
 ```text
 src/
-├── components/       # Navigation, footer, bag drawer, product card, UI primitives
-├── lib/products.ts   # Empty, brand-neutral product catalog
+├── assets/            # Brand wordmark and optimized campaign/product photos
+├── components/        # Navigation, footer, bag drawer, product cards, UI primitives
+├── lib/
+│   ├── bag.tsx        # Session-only bag state
+│   └── products.ts    # Two colorways and collection image
 ├── routes/
-│   ├── __root.tsx    # Shared layout and 404 fallback
-│   ├── index.tsx     # Home
-│   └── shop.tsx      # Shop
+│   ├── __root.tsx     # Shared shell and 404 fallback
+│   ├── index.tsx      # Home
+│   └── shop.tsx       # Shop
 ├── main.tsx
 └── styles.css
 index.html
