@@ -15,6 +15,7 @@ export type BagContextValue = {
   add: (product: Product) => void;
   remove: (slug: string) => void;
   setQuantity: (slug: string, quantity: number) => void;
+  clear: () => void;
 };
 
 export const BagContext = createContext<BagContextValue | null>(null);

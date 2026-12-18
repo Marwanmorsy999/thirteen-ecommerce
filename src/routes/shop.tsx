@@ -2,13 +2,16 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { useEffect } from "react";
 import { ProductCard } from "@/components/ProductCard";
-import { collectionPhoto, products } from "@/lib/products";
+import { collectionPhoto } from "@/lib/products";
+import { useProducts } from "@/hooks/useProducts";
 
 export const Route = createFileRoute("/shop")({
   component: ShopPage,
 });
 
 function ShopPage() {
+  const { products, error, loading } = useProducts();
+
   useEffect(() => {
     document.title = "Shop — We Run Nothing";
   }, []);
@@ -64,9 +67,19 @@ function ShopPage() {
           <span className="eyebrow text-[10px] text-muted-foreground">01 — 02</span>
         </div>
         <div className="grid gap-x-5 gap-y-12 md:grid-cols-2 md:gap-x-8">
-          {products.map((product) => (
-            <ProductCard key={product.slug} product={product} />
-          ))}
+          {loading ? (
+            <p className="text-sm text-muted-foreground">Loading the collection…</p>
+          ) : error ? (
+            <p role="status" className="text-sm text-muted-foreground">
+              The collection is temporarily unavailable. Please try again soon.
+            </p>
+          ) : products.length ? (
+            products.map((product) => <ProductCard key={product.slug} product={product} />)
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              The field edit is being prepared. Check back shortly.
+            </p>
+          )}
         </div>
       </section>
 

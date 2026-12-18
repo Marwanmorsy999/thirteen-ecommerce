@@ -14,7 +14,9 @@ export function BagProvider({ children }: { children: ReactNode }) {
       const existing = current.find((item) => item.product.slug === product.slug);
       if (existing) {
         return current.map((item) =>
-          item.product.slug === product.slug ? { ...item, quantity: item.quantity + 1 } : item
+          item.product.slug === product.slug
+            ? { ...item, product, quantity: item.quantity + 1 }
+            : item
         );
       }
       return [...current, { product, quantity: 1 }];
@@ -25,6 +27,8 @@ export function BagProvider({ children }: { children: ReactNode }) {
   const remove = useCallback((slug: string) => {
     setItems((current) => current.filter((item) => item.product.slug !== slug));
   }, []);
+
+  const clear = useCallback(() => setItems([]), []);
 
   const setQuantity = useCallback((slug: string, quantity: number) => {
     if (quantity <= 0) {
@@ -39,8 +43,8 @@ export function BagProvider({ children }: { children: ReactNode }) {
   const count = items.reduce((total, item) => total + item.quantity, 0);
 
   const value = useMemo(
-    () => ({ items, count, isOpen, open, close, add, remove, setQuantity }),
-    [items, count, isOpen, open, close, add, remove, setQuantity]
+    () => ({ items, count, isOpen, open, close, add, remove, setQuantity, clear }),
+    [items, count, isOpen, open, close, add, remove, setQuantity, clear]
   );
 
   return <BagContext.Provider value={value}>{children}</BagContext.Provider>;
