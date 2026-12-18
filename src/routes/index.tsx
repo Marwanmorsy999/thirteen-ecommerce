@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useEffect } from "react";
 import { ProductCard } from "@/components/ProductCard";
-import { collectionPhoto, products } from "@/lib/products";
+import { collectionPhoto } from "@/lib/products";
+import { useProducts } from "@/hooks/useProducts";
 import campaignPhoto from "@/assets/campaign-red-wall.webp";
 
 export const Route = createFileRoute("/")({
@@ -10,6 +11,8 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
+  const { products, error, loading, connected } = useProducts();
+
   useEffect(() => {
     document.title = "We Run Nothing — Field Edition";
   }, []);
@@ -127,9 +130,21 @@ function HomePage() {
           </Link>
         </div>
         <div className="grid gap-x-5 gap-y-12 md:grid-cols-2 md:gap-x-8">
-          {featured.map((product) => (
-            <ProductCard key={product.slug} product={product} />
-          ))}
+          {loading ? (
+            <p className="text-sm text-muted-foreground">Loading the collection…</p>
+          ) : error ? (
+            <p role="status" className="text-sm text-muted-foreground">
+              The collection is temporarily unavailable. Please try again soon.
+            </p>
+          ) : featured.length ? (
+            featured.map((product) => <ProductCard key={product.slug} product={product} />)
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              {connected
+                ? "The field edit is being prepared. Check back shortly."
+                : "The collection is being prepared."}
+            </p>
+          )}
         </div>
       </section>
 

@@ -60,6 +60,9 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
+  const location = useLocation();
+  if (location.pathname.startsWith("/admin")) return <Outlet />;
+
   return (
     <BagProvider>
       <StorefrontLayout />
@@ -69,7 +72,7 @@ function RootComponent() {
 
 function StorefrontLayout() {
   const location = useLocation();
-  const { items, count, isOpen, open, close, remove, setQuantity } = useBag();
+  const { items, count, isOpen, open, close, remove, setQuantity, clear } = useBag();
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -85,6 +88,7 @@ function StorefrontLayout() {
         items={items}
         onRemove={remove}
         onQuantityChange={setQuantity}
+        onClear={clear}
       />
     </div>
   );
